@@ -3,11 +3,13 @@ import java.math.RoundingMode;
 import java.util.Scanner;
 import java.lang.String;
 
+
+
 public class Bankomat {
 
-    static  BigDecimal bd(String s) {
-    return new BigDecimal(s).setScale(2, RoundingMode.DOWN);
-}
+    static BigDecimal bd(String s) {
+        return new BigDecimal(s).setScale(2, RoundingMode.DOWN);
+    }
 
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
@@ -27,66 +29,156 @@ public class Bankomat {
 
 
         while (true) {
-            System.out.println("Choose your operation: Deposit / Withdrawal / Exchange / Balance/ Exit");
+            System.out.println("Выберите операцию: Внести / Снять / Обменять / Баланс / Выход");
             String op = in.next();
-            if (op.equals("Deposit")) {
+            if (op.equals("Внести")) {
                 System.out.println("Input amount and currency");
                 BigDecimal amount = bd(in.next());
-                String cur = in.next();
-                if ( cur.equals("USD")) USD = USD.add(amount);
+                String cur = in.next().trim().toUpperCase();
+                if (cur.equals("USD")) USD = USD.add(amount);
                 else if (cur.equals("CNY")) CNY = CNY.add(amount);
                 else if (cur.equals("KZT")) KZT = KZT.add(amount);
-                else if ( cur.equals("TRY")) TRY = TRY.add(amount);
+                else if (cur.equals("TRY")) TRY = TRY.add(amount);
                 else if (cur.equals("RUB")) RUB = RUB.add(amount);
-
             }
-
-            else if (op.equals("Withdrawal")) {
-                System.out.println("Input amount and currency");
-                BigDecimal amount = bd(in.next());
-                String cur = in.next();
-                if (cur.equals("USD")) USD = USD.subtract(amount);
-                else if (cur.equals("CNY")) CNY = CNY.subtract(amount);
-                else if (cur.equals("KZT")) KZT = KZT.subtract(amount);
-                else if (cur.equals("TRY")) TRY = TRY.subtract(amount);
-                else if (cur.equals("RUB")) RUB = RUB.subtract(amount);
+            else if (op.equals("Снять")) {
+                    System.out.println("Input amount and currency");
+                    BigDecimal amount = bd(in.next());
+                    String cur = in.next().trim().toUpperCase();
+                    if (cur.equals("USD")) USD = USD.subtract(amount);
+                    else if (cur.equals("CNY")) CNY = CNY.subtract(amount);
+                    else if (cur.equals("KZT")) KZT = KZT.subtract(amount);
+                    else if (cur.equals("TRY")) TRY = TRY.subtract(amount);
+                    else if (cur.equals("RUB")) RUB = RUB.subtract(amount);
             }
+            else if (op.equals("Обменять")) {
 
-
-            else if (op.equals("Exchange")) {
-                System.out.println("Choose your currency");
-                String cur1 = in.next();
-                System.out.println("amount");
+                System.out.println("Выберите валюту");
+                String cur1 = in.next().trim().toUpperCase();
+                System.out.println("Введите сумму");
                 BigDecimal am = bd(in.next());
-                System.out.println("choose new currency");
-                String newCur = in.next();
-                BigDecimal sum1 = am.multiply(USD_rub);
-                RUB = RUB.add(sum1);
-                USD = USD.subtract(sum1);
-                System.out.println("Your Balance now:" + RUB + "RUB: " + USD + "USD.");
+
+
+                if (cur1.equals("USD")) {
+                    if (am.compareTo(USD) > 0) {
+                        System.out.println("Недостаточно средств");
+                        continue;
+                    }
+                    System.out.println("Выберите новую валюту");
+                    String newCur = in.next().trim().toUpperCase();
+                    if (newCur.equals("RUB")) {
+                        BigDecimal sum1 = am.multiply(USD_rub).setScale(2, RoundingMode.HALF_DOWN);
+                        RUB = RUB.add(sum1);
+                        USD = USD.subtract(am);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    }
+                }
+
+                if (cur1.equals("TRY")) {
+                    if (am.compareTo(TRY) > 0) {
+                        System.out.println("Недостаточно средств");
+                        continue;
+                    }
+                    System.out.println("Выберите новую валюту");
+                    String newCur = in.next().trim().toUpperCase();
+                    if (newCur.equals("RUB")) {
+                        BigDecimal sum1 = am.multiply(TRY_rub).setScale(2, RoundingMode.HALF_DOWN);
+                        RUB = RUB.add(sum1);
+                        TRY = TRY.subtract(am);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    }
+                }
+
+                if (cur1.equals("CNY")) {
+                    if (am.compareTo(CNY) > 0) {
+                        System.out.println("Недостаточно средств");
+                        continue;
+                    }
+                    System.out.println("Выберите новую валюту");
+                    String newCur = in.next().trim().toUpperCase();
+                    if (newCur.equals("RUB")) {
+                        BigDecimal sum1 = am.multiply(CNY_rub).setScale(2, RoundingMode.HALF_DOWN);
+                        RUB = RUB.add(sum1);
+                        CNY = CNY.subtract(am);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    }
+                }
+
+                if (cur1.equals("KZT")) {
+                    if (am.compareTo(KZT) > 0) {
+                        System.out.println("Недостаточно средств");
+                        continue;
+                    }
+                    System.out.println("Выберите новую валюту");
+                    String newCur = in.next().trim().toUpperCase();
+                    if (newCur.equals("RUB")) {
+                        BigDecimal sum1 = am.multiply(KZT_rub).setScale(2,RoundingMode.HALF_DOWN);
+                        RUB = RUB.add(sum1);
+                        KZT = KZT.subtract(am);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    }
+
+
+
+                }
+
+                else if (cur1.equals("RUB")) {
+                    if (am.compareTo(RUB) > 0) {
+                        System.out.println("Недостаточно средств");
+                        continue;
+                    }
+                    System.out.println("Выберите новую валюту");
+                    String newCur = in.next().trim().toUpperCase();
+                    if (newCur.equals("USD")) {
+                        BigDecimal amount1 = am.divide(USD_rub, 2, RoundingMode.HALF_DOWN);
+                        RUB = RUB.subtract(am);
+                        USD = USD.add(amount1);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    }
+                    if (newCur.equals("CNY")) {
+                        BigDecimal amount1 = am.divide(CNY_rub, 2, RoundingMode.HALF_DOWN);
+                        RUB = RUB.subtract(am);
+                        CNY = CNY.add(amount1);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    }
+                    if (newCur.equals("KZT")) {
+                        BigDecimal amount1 = am.divide(KZT_rub, 2, RoundingMode.HALF_DOWN);
+                        RUB = RUB.subtract(am);
+                        KZT = KZT.add(amount1);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    }
+                    if (newCur.equals("TRY")) {
+                        BigDecimal amount1 = am.divide(TRY_rub, 2, RoundingMode.HALF_DOWN);
+                        RUB = RUB.subtract(am);
+                        TRY = TRY.add(amount1);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    }
+
+
+
+                }
+
 
 
             }
 
 
-            if (op.equals("Balance")) {
-                System.out.println("USD: " + USD  + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+
+            if (op.equals("Баланс")) {
+                System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
 
             }
 
 
-            if (op.equals("Exit")) {
-                System.out.println("Goodbye");
+            if (op.equals("Выход")) {
+                System.out.println("До свидания.");
                 break;
             }
 
 
 
+
+
         }
-
-
-
-
     }
-
 }
