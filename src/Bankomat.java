@@ -32,7 +32,7 @@ public class Bankomat {
             System.out.println("Выберите операцию: Внести / Снять / Обменять / Баланс / Выход");
             String op = in.next();
             if (op.equals("Внести")) {
-                System.out.println("Input amount and currency");
+                System.out.println("Введите сумму и валюту");
                 BigDecimal amount = bd(in.next());
                 String cur = in.next().trim().toUpperCase();
                 if (cur.equals("USD")) USD = USD.add(amount);
@@ -42,15 +42,46 @@ public class Bankomat {
                 else if (cur.equals("RUB")) RUB = RUB.add(amount);
             }
             else if (op.equals("Снять")) {
-                    System.out.println("Input amount and currency");
+                    System.out.println("Введите сумму и валюту");
                     BigDecimal amount = bd(in.next());
                     String cur = in.next().trim().toUpperCase();
-                    if (cur.equals("USD")) USD = USD.subtract(amount);
-                    else if (cur.equals("CNY")) CNY = CNY.subtract(amount);
-                    else if (cur.equals("KZT")) KZT = KZT.subtract(amount);
-                    else if (cur.equals("TRY")) TRY = TRY.subtract(amount);
-                    else if (cur.equals("RUB")) RUB = RUB.subtract(amount);
+                    if (cur.equals("USD")) {
+                        if (amount.compareTo(USD) > 0) {
+                            System.out.println("Недостаточно средств");
+                            continue;
+                        }
+                        USD = USD.subtract(amount);
+                     }
+                    if (cur.equals("CNY")) {
+                        if (amount.compareTo(CNY) > 0) {
+                            System.out.println("Недостаточно средств");
+                            continue;
+                        }
+                        CNY = CNY.subtract(amount);
+                    }
+                    else if (cur.equals("KZT")) {
+                        if (amount.compareTo(KZT) > 0) {
+                            System.out.println("Недостаточно средств");
+                            continue;
+                        }
+                        KZT = KZT.subtract(amount);
+                    }
+                    else if (cur.equals("TRY")) {
+                        if (amount.compareTo(TRY) > 0) {
+                            System.out.println("Недостаточно средств");
+                            continue;
+                        }
+                        TRY = TRY.subtract(amount);
+                    }
+                    else if (cur.equals("RUB")) {
+                        if (amount.compareTo(CNY) > 0) {
+                            System.out.println("Недостаточно средств");
+                            continue;
+                        }
+                        RUB = RUB.subtract(amount);
+                    }
             }
+
             else if (op.equals("Обменять")) {
 
                 System.out.println("Выберите валюту");
@@ -71,7 +102,23 @@ public class Bankomat {
                         RUB = RUB.add(sum1);
                         USD = USD.subtract(am);
                         System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    }if (newCur.equals("CNY")) {
+                        BigDecimal step1 = am.multiply(USD_rub).divide(CNY_rub,2,RoundingMode.HALF_DOWN);
+                        CNY = CNY.add(step1);
+                        USD = USD.subtract(am);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    }if (newCur.equals("TRY")) {
+                        BigDecimal step1 = am.multiply(USD_rub).divide(TRY_rub,2,RoundingMode.HALF_DOWN);
+                        TRY = TRY.add(step1);
+                        USD = USD.subtract(am);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    }if (newCur.equals("KZT")) {
+                        BigDecimal step1 = am.multiply(USD_rub).divide(KZT_rub,2,RoundingMode.HALF_DOWN);
+                        KZT = KZT.add(step1);
+                        USD = USD.subtract(am);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
                     }
+
                 }
 
                 if (cur1.equals("TRY")) {
@@ -86,8 +133,24 @@ public class Bankomat {
                         RUB = RUB.add(sum1);
                         TRY = TRY.subtract(am);
                         System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    } if (newCur.equals("CNY")) {
+                        BigDecimal step1 = am.multiply(TRY_rub).divide(CNY_rub,2,RoundingMode.HALF_DOWN);
+                        CNY = CNY.add(step1);
+                        TRY = TRY.subtract(am);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    } if (newCur.equals("KZT")) {
+                        BigDecimal step1 = am.multiply(TRY_rub).divide(KZT_rub,2,RoundingMode.HALF_DOWN);
+                        KZT = KZT.add(step1);
+                        TRY = TRY.subtract(am);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    } if (newCur.equals("USD")) {
+                        BigDecimal step1 = am.multiply(TRY_rub).divide(USD_rub,2,RoundingMode.HALF_DOWN);
+                        USD = USD.add(step1);
+                        TRY = TRY.subtract(am);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
                     }
                 }
+
 
                 if (cur1.equals("CNY")) {
                     if (am.compareTo(CNY) > 0) {
@@ -101,7 +164,24 @@ public class Bankomat {
                         RUB = RUB.add(sum1);
                         CNY = CNY.subtract(am);
                         System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    }if (newCur.equals("TRY")) {
+                        BigDecimal step1 = am.multiply(CNY_rub).divide(TRY_rub,2,RoundingMode.HALF_DOWN);
+                        TRY = TRY.add(step1);
+                        CNY = CNY.subtract(am);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    } if (newCur.equals("KZT")) {
+                        BigDecimal step1 = am.multiply(CNY_rub).divide(KZT_rub,2,RoundingMode.HALF_DOWN);
+                        KZT = KZT.add(step1);
+                        CNY = CNY.subtract(am);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    } if (newCur.equals("USD")) {
+                        BigDecimal step1 = am.multiply(CNY_rub).divide(USD_rub,2,RoundingMode.HALF_DOWN);
+                        USD = USD.add(step1);
+                        CNY = CNY.subtract(am);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
                     }
+
+
                 }
 
                 if (cur1.equals("KZT")) {
@@ -114,6 +194,21 @@ public class Bankomat {
                     if (newCur.equals("RUB")) {
                         BigDecimal sum1 = am.multiply(KZT_rub).setScale(2,RoundingMode.HALF_DOWN);
                         RUB = RUB.add(sum1);
+                        KZT = KZT.subtract(am);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    } if (newCur.equals("CNY")) {
+                        BigDecimal step1 = am.multiply(KZT_rub).divide(CNY_rub,2,RoundingMode.HALF_DOWN);
+                        CNY = CNY.add(step1);
+                        KZT = KZT.subtract(am);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    } if (newCur.equals("USD")) {
+                        BigDecimal step1 = am.multiply(KZT_rub).divide(USD_rub,2,RoundingMode.HALF_DOWN);
+                        USD = USD.add(step1);
+                        KZT = KZT.subtract(am);
+                        System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
+                    } if (newCur.equals("TRY")) {
+                        BigDecimal step1 = am.multiply(KZT_rub).divide(TRY_rub,2,RoundingMode.HALF_DOWN);
+                        TRY = TRY.add(step1);
                         KZT = KZT.subtract(am);
                         System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
                     }
@@ -134,20 +229,17 @@ public class Bankomat {
                         RUB = RUB.subtract(am);
                         USD = USD.add(amount1);
                         System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
-                    }
-                    if (newCur.equals("CNY")) {
+                    }if (newCur.equals("CNY")) {
                         BigDecimal amount1 = am.divide(CNY_rub, 2, RoundingMode.HALF_DOWN);
                         RUB = RUB.subtract(am);
                         CNY = CNY.add(amount1);
                         System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
-                    }
-                    if (newCur.equals("KZT")) {
+                    }if (newCur.equals("KZT")) {
                         BigDecimal amount1 = am.divide(KZT_rub, 2, RoundingMode.HALF_DOWN);
                         RUB = RUB.subtract(am);
                         KZT = KZT.add(amount1);
                         System.out.println("USD: " + USD + "; CNY: " + CNY + "; KZT: " + KZT + "; TRY: " + TRY + "; RUB: " + RUB);
-                    }
-                    if (newCur.equals("TRY")) {
+                    }if (newCur.equals("TRY")) {
                         BigDecimal amount1 = am.divide(TRY_rub, 2, RoundingMode.HALF_DOWN);
                         RUB = RUB.subtract(am);
                         TRY = TRY.add(amount1);
